@@ -1,4 +1,4 @@
-FROM eclipse-temurin:17.0.6_10-jdk-alpine
+FROM eclipse-temurin:17.0.16_8-jdk-alpine-3.22
 
 # Install Maven as package manager
 #
