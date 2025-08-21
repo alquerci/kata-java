@@ -3,6 +3,7 @@ FROM eclipse-temurin:17.0.6_10-jdk-alpine
 # Install Maven as package manager
 #
 RUN set -eux; \
+    mavenVersion=3.9.11; \
     prefix='/usr/local'; \
     buildDeps=' \
         curl \
@@ -11,13 +12,13 @@ RUN set -eux; \
         $buildDeps \
     ; \
     \
-    curl -sSLf https://dlcdn.apache.org/maven/maven-3/3.9.0/binaries/apache-maven-3.9.0-bin.tar.gz \
+    curl -sSLf https://dlcdn.apache.org/maven/maven-3/${mavenVersion}/binaries/apache-maven-${mavenVersion}-bin.tar.gz \
         -o maven.tar.gz; \
     tar -xf maven.tar.gz; \
     rm maven.tar.gz; \
     \
     rm -rf ${prefix}/share/apache-maven; \
-    mv apache-maven-3.9.0 ${prefix}/share/apache-maven; \
+    mv apache-maven-${mavenVersion} ${prefix}/share/apache-maven; \
     ln -s ${prefix}/share/apache-maven/bin/mvn ${prefix}/bin/; \
     \
     mvn --version; \
